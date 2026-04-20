@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, indigo, #3b2a1a);
+color:white;
+padding:40px;
+}
+.container{
+max-width:700px;
+margin:auto;
+background:#3b2a1a;
+padding:25px;
+border-radius:12px;
+}
+h1{
+text-align:center;
+}
+.question{
+margin-bottom:25px;
+}
+button{
+background:rgb(0, 111, 130);
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+button:hover{
+opacity:0.9;
+}
+#final{
+margin-top:20px;
+font-size:20px;
+text-align:center;
+display:none;
+}
+input[type="text"], textarea{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:none;
+margin-top:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Preguntas</h1>
+
+<form id="form">
+
+<div class="question">
+<p>1. ¿Cuál es tu personaje favorito?</p>
+<label><input type="radio" name="fav" value="Millard"> Millard</label><br>
+<label><input type="radio" name="fav" value="Zeit"> Zeit</label><br>
+<label><input type="radio" name="fav" value="Mutig"> Mutig</label>
+</div>
+
+<div class="question">
+<p>2. ¿Qué cambiarías?</p>
+<input type="text" name="cambiar">
+</div>
+
+<div class="question">
+<p>3. ¿Qué crees que va a pasar?</p>
+<input type="text" name="pasar">
+</div>
+
+<div class="question">
+<p>4. ¿Qué te gustaría que pase?</p>
+<input type="text" name="gustaria">
+</div>
+
+<div class="question">
+<p>5. ¿Te gusta sufrir?</p>
+<label><input type="radio" name="sufrir" value="si"> Sí</label><br>
+<label><input type="radio" name="sufrir" value="no"> No</label>
+</div>
+
+<div class="question">
+<p>6. ¿Qué te parece el concepto de guerra?</p>
+<textarea name="guerra"></textarea>
+</div>
+
+<div class="question">
+<p>7. ¿Cuál es tu personaje menos favorito?</p>
+<label><input type="radio" name="menos" value="Millard"> Millard</label><br>
+<label><input type="radio" name="menos" value="Zeit"> Zeit</label><br>
+<label><input type="radio" name="menos" value="Mutig"> Mutig</label>
+</div>
+
+<button type="submit">Enviar respuestas</button>
+
+</form>
+
+<div id="final">Muy bien, hiciste feliz a Millard.</div>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+ e.preventDefault();
+
+ const data = new FormData(this);
+
+ fetch("https://formspree.io/f/xbdqalwv",{
+ method:"POST",
+ body:data,
+ headers:{
+ 'Accept':'application/json'
+ }
+ }).then(()=>{
+ document.getElementById("final").style.display="block";
+ document.getElementById("form").style.display="none";
+ });
+});
+</script>
+
+</body>
+</html>
